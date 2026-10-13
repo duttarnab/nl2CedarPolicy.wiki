@@ -115,3 +115,163 @@ dataset_parameters {
 }
 
 ```
+
+**config.textproto**
+
+```
+# proto-file: protos/config.proto
+# proto-message: facade.internal.model.ModelHyperparameters
+#
+# TF feature names follow common/tf_example.py:
+#   context: <context_type>/<peer_feature>_<u|f|b>/{t,w}
+#   action : <action_type>/prin/{t,w}
+
+embedding_dims: 32
+scoring_function: SF_DOT
+action_embeddings_transformations: [TR_SOFTPLUS]
+context_embeddings_transformations: [TR_SOFTPLUS]
+principal_feature_name: "p"
+
+training_hyperparameters {
+  batch_size: 64
+  training_examples: 400000
+  dropout_tokens: 0.2
+  dropout_neurons: 0.1
+  learning_rate_schedule {
+    one_cycle {
+      peak_learning_rate: 0.04
+      learning_rate_rampup_factor: 25.0
+      learning_rate_rampdown_factor: 10000.0
+      rampup: 0.3
+      interpolation: I_COSINE
+    }
+  }
+  optimizer {
+    sgd {
+      global_clipnorm: 100.0
+    }
+  }
+  loss_function {
+    pairwise_huber {
+      soft_margin: 1.0
+      hard_margin: 1.0
+      norm_push: 1.0
+      lse_scale: 0.0
+    }
+  }
+  synthetic_positives_strategy {
+    random_sample_within_minibatch {
+      contrastive_scores_per_query: 10
+      positive_instances_weight_factor: 1.0
+    }
+  }
+  action_name_to_loss_weight: [
+    { key: "app" value: 1.0 },
+    { key: "resource" value: 1.0 }
+  ]
+  commensurable_scores_across_actions: false
+  evaluation {
+    examples_per_training_epoch: 10000
+    batch_size: 256
+    examples_per_evaluation_epoch: 2048
+    metrics_fpr_thresholds: [1.0, 0.1]
+    synthetic_positives {
+      contrastive_scores_per_query: 1
+      positive_instances_weight_factor: 1.0
+    }
+  }
+}
+
+context_architecture {
+  concatenate_then_snn {
+    segment_reductions {
+      token_feature_name: "org/team_u/t"
+      intensity_feature_name: "org/team_u/w"
+      token_embedding_name: "context/team"
+      segment_weight_scaling: WS_IDENTITY
+      segment_weight_normalization: WN_L2
+    }
+    segment_reductions {
+      token_feature_name: "org/dept_u/t"
+      intensity_feature_name: "org/dept_u/w"
+      token_embedding_name: "context/dept"
+      segment_weight_scaling: WS_IDENTITY
+      segment_weight_normalization: WN_L2
+    }
+    segment_reductions {
+      token_feature_name: "org/reports_to_f/t"
+      intensity_feature_name: "org/reports_to_f/w"
+      token_embedding_name: "context/manager"
+      segment_weight_scaling: WS_IDENTITY
+      segment_weight_normalization: WN_L2
+    }
+    segment_reductions {
+      token_feature_name: "org/reports_to_b/t"
+      intensity_feature_name: "org/reports_to_b/w"
+      token_embedding_name: "context/reports"
+      segment_weight_scaling: WS_IDENTITY
+      segment_weight_normalization: WN_L2
+    }
+    segment_reductions {
+      token_feature_name: "groups/group_u/t"
+      intensity_feature_name: "groups/group_u/w"
+      token_embedding_name: "context/group"
+      segment_weight_scaling: WS_IDENTITY
+      segment_weight_normalization: WN_L2
+    }
+    segment_reductions {
+      token_feature_name: "collab/meeting_u/t"
+      intensity_feature_name: "collab/meeting_u/w"
+      token_embedding_name: "context/meeting"
+      segment_weight_scaling: WS_LOG
+      segment_weight_normalization: WN_L2
+    }
+    snn {
+      layer_sizes: [64]
+    }
+  }
+}
+
+action_name_to_architecture: [
+  {
+    key: "app"
+    value {
+      concatenate_then_snn {
+        segment_reductions {
+          token_feature_name: "app/prin/t"
+          intensity_feature_name: "app/prin/w"
+          token_embedding_name: "action/app_principal"
+          segment_weight_scaling: WS_LOG
+          segment_weight_normalization: WN_L2
+        }
+      }
+    }
+  },
+  {
+    key: "resource"
+    value {
+      concatenate_then_snn {
+        segment_reductions {
+          token_feature_name: "resource/prin/t"
+          intensity_feature_name: "resource/prin/w"
+          token_embedding_name: "action/resource_principal"
+          segment_weight_scaling: WS_LOG
+          segment_weight_normalization: WN_L2
+        }
+      }
+    }
+  }
+]
+
+token_embedding_name_to_config: [
+  { key: "context/team" value {} },
+  { key: "context/dept" value {} },
+  { key: "context/manager" value {} },
+  { key: "context/reports" value {} },
+  { key: "context/group" value {} },
+  { key: "context/meeting" value {} },
+  { key: "action/app_principal" value { oov_dropout_rate: 0.02 } },
+  { key: "action/resource_principal" value { oov_dropout_rate: 0.02 } }
+]
+
+```
