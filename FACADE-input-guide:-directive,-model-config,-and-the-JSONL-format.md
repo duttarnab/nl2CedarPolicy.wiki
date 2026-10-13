@@ -275,3 +275,8 @@ token_embedding_name_to_config: [
 ]
 
 ```
+
+| JSONL field | Directive entry | Feature name produced | Config entry |
+|---|---|---|---|
+| action `type: "app"` | `action_sources { type: "app" }` | `app/prin/t`, `app/prin/w` | `action_name_to_architecture { key: "app" }` |
+| context `type: "org"` + peer attribute `name: "team"` | `context_sources { type: "org" peer_feature_configs { name: "team" } }` with `TM_UNDIRECTED` | `org/team_u/t`, `org/team_u/w` | `context_architecture … token_feature_name: "org/team_u/t"` |
