@@ -280,3 +280,11 @@ token_embedding_name_to_config: [
 |---|---|---|---|
 | action `type: "app"` | `action_sources { type: "app" }` | `app/prin/t`, `app/prin/w` | `action_name_to_architecture { key: "app" }` |
 | context `type: "org"` + peer attribute `name: "team"` | `context_sources { type: "org" peer_feature_configs { name: "team" } }` with `TM_UNDIRECTED` | `org/team_u/t`, `org/team_u/w` | `context_architecture … token_feature_name: "org/team_u/t"` |
+
+## Core idea: what FACADE learns
+
+FACADE never learns which resources a user is allowed to use. It learns whether the people around this user match the people who recently used this resource.
+
+- From actions it learns, for each resource, who accessed it during the last 14 days.
+- From contexts it learns, for each user and day, who their peers are: team, department, manager, reports, groups, meeting partners.
+- An access scores as anomalous when those two sets of people barely overlap. For example, a sales rep opens the payroll ledger, whose recent users are all in payroll and accounting.
