@@ -314,7 +314,14 @@ Context features follow the same pattern: `<context type>/<attribute name><suffi
 ## action.jsonl
 
 ```
-{"type": "app", "id": "app-00001006", "resource_id": "app:calendar", "principal": "u0156", "occurred_at": 1735711208, "history_key": "app:calendar"}
+{
+  "type": "app",
+  "id": "app-00001006",
+  "resource_id": "app:calendar",
+  "principal": "u0156",
+  "occurred_at": 1735711208,
+  "history_key": "app:calendar"
+}
 {"type": "resource", "id": "resource-00000740", "resource_id": "res:sales-emea:dashboard", "principal": "u0155", "occurred_at": 1735714011, "history_key": "res:sales-emea:dashboard"}
 {"type": "app", "id": "app-00000958", "resource_id": "app:call-recorder", "principal": "u0149", "occurred_at": 1735715154, "history_key": "app:call-recorder"}
 {"type": "resource", "id": "resource-00000730", "resource_id": "res:sales-emea:drive", "principal": "u0154", "occurred_at": 1735715607, "history_key": "res:sales-emea:drive"}
@@ -339,7 +346,31 @@ Context features follow the same pattern: `<context type>/<attribute name><suffi
 ## context.jsonl
 
 ```
-{"type": "org", "principal": "u0001", "valid_from": 1735689600, "peer_attributes": [{"name": "team", "value": "accounting"}, {"name": "dept", "value": "finance"}, {"name": "reports_to", "value": "u0056", "direction": 1}, {"name": "reports_to", "value": "u0001", "direction": 2}]}
+{
+  "type": "org",
+  "principal": "u0001",
+  "valid_from": 1735689600,
+  "peer_attributes": [
+    {
+      "name": "team",
+      "value": "accounting"
+    },
+    {
+      "name": "dept",
+      "value": "finance"
+    },
+    {
+      "name": "reports_to",
+      "value": "u0056",
+      "direction": 1
+    },
+    {
+      "name": "reports_to",
+      "value": "u0001",
+      "direction": 2
+    }
+  ]
+}
 {"type": "groups", "principal": "u0001", "valid_from": 1735689600, "peer_attributes": [{"name": "group", "value": "team-accounting"}, {"name": "group", "value": "dept-finance"}, {"name": "group", "value": "finance-approvers"}, {"name": "group", "value": "people-managers"}]}
 {"type": "org", "principal": "u0002", "valid_from": 1735689600, "peer_attributes": [{"name": "team", "value": "accounting"}, {"name": "dept", "value": "finance"}, {"name": "reports_to", "value": "u0001", "direction": 1}]}
 {"type": "groups", "principal": "u0002", "valid_from": 1735689600, "peer_attributes": [{"name": "group", "value": "team-accounting"}, {"name": "group", "value": "dept-finance"}, {"name": "group", "value": "finance-approvers"}]}
