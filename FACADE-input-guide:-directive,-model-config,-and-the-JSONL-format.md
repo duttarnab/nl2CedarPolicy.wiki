@@ -404,10 +404,60 @@ To check the allowed format of action.jsonl please check https://github.com/goog
 {"type": "groups", "principal": "u0005", "valid_from": 1735689600, "peer_attributes": [{"name": "group", "value": "team-accounting"}, {"name": "group", "value": "dept-finance"}, {"name": "group", "value": "finance-approvers"}]}
 ```
 
-## Core idea: what FACADE learns
+## Files for testing
 
-FACADE never learns which resources a user is allowed to use. It learns whether the people around this user match the people who recently used this resource.
+[jsonl_to_tfrecord.py](https://github.com/user-attachments/files/33447696/jsonl_to_tfrecord.py)
 
-- From actions it learns, for each resource, who accessed it during the last 14 days.
-- From contexts it learns, for each user and day, who their peers are: team, department, manager, reports, groups, meeting partners.
-- An access scores as anomalous when those two sets of people barely overlap. For example, a sales rep opens the payroll ledger, whose recent users are all in payroll and accounting.
+**action.jsonl and context.jsonl**
+
+[Archive.zip](https://github.com/user-attachments/files/33447759/Archive.zip)
+
+**tfrecod &directive.textproto and config.textproto**
+
+[Archive.zip](https://github.com/user-attachments/files/33447690/Archive.zip)
+
+**Commands**
+
+```
+python -m batch.dataset_maker_main \
+  --directive="mydata/directive.textproto" \
+  --start_time="2025-01-22 00:00:00" --end_time="2025-04-01 00:00:00" \
+  --action_path="mydata/action.tfrecord" --context_path="mydata/context.tfrecord" \
+  --train_output="mydata/train.tfrecord"
+
+
+
+  python -m batch.dataset_maker_main \
+  --directive="mydata/directive.textproto" \
+  --start_time="2025-04-01 00:00:00" --end_time="2025-04-08 00:00:00" \
+  --action_path="mydata/action.tfrecord" --context_path="mydata/context.tfrecord" \
+  --validation_output="mydata/validation.tfrecord"
+
+
+
+  python -m model.train_main \
+  --train_file="mydata/train.tfrecord" \
+  --vocabulary_file="mydata/vocabs.tfrecord" \
+  --model_config="mydata/config.textproto" \
+  --model_dir="mydata/model"
+
+
+
+
+  python -m model.train_main \
+  --eval_file="mydata/validation.tfrecord" \
+  --vocabulary_file="mydata/vocabs.tfrecord" \
+  --model_config="mydata/config.textproto" \
+  --model_dir="mydata/model" \
+  --is_evaluation_task
+
+
+
+  python -m batch.inference_main \
+  --directive="mydata/directive.textproto" \
+  --start_time="2025-04-08 00:00:00" --end_time="2025-04-22 00:00:00" \
+  --action_path="mydata/action.tfrecord" --context_path="mydata/context.tfrecord" \
+  --output_file="mydata/scores.tfrecord" \
+  --model_config="mydata/config.textproto" \
+  --model_dir="mydata/model"
+```
