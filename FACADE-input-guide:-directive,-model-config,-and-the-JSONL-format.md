@@ -5,6 +5,20 @@ This guide explains `directive.textproto` and `config.textproto`, and shows how 
 - **directive.textproto** is the data contract. It lists the action types and context types FACADE reads, and how each one is turned into features. Every `type` in your JSONL must appear here, or FACADE ignores the record.
 - **config.textproto** is the model definition. It names the features (produced by the directive) that feed each tower of the neural network, and sets the training hyperparameters.
 
+## 2. The synthetic world
+ 
+The world is a 200-person company (plus 3 new hires) across 11 departments and
+30 teams, with 12 cross-team projects. The default window is 2025-01-01 to
+2025-04-22 UTC.
+ 
+| Type | Kind | Details |
+|---|---|---|
+| `app` | action | SSO login, `resource_id = app:<name>`. Global apps (mail, chat, vpn and so on), department apps, team apps |
+| `resource` | action | fine-grained access, `res:<team>:{repo,db,bucket,secrets,dashboard,drive}`, project drives and repos, 13 sensitive shared resources (payroll ledger, IdP signing keys, PII export and so on) |
+| `org` | context, daily | `team`, `dept`, directed `reports_to` |
+| `groups` | context, daily | IdP groups: team, department, role groups (`prod-admins`, `idp-admins`, `pii-access` and so on), project groups, `people-managers` |
+| `collab` | context, per meeting | daily standups, weekly 1:1s, project syncs, ad-hoc cross-team meetings, with a 14-day half-life decay |
+
 **directive.textproto**
 ```
 # proto-file: protos/directive.proto
