@@ -306,7 +306,7 @@ type        name      (w = weights)
 - prin: the name of the one feature the history featurizer builds for each action. It is hardcoded as K_PRINCIPAL_FEATURE = "prin" in pipelines/history_featurizer/pipeline.py. You cannot rename it through config.
 - t and w: t is the list of tokens and w is the list of weights. Both are hardcoded in tf_example.py.
 
-Context features follow the same pattern: <context type>/<attribute name><suffix>/t.
+Context features follow the same pattern: `<context type>/<attribute name><suffix>/t`.
 
 - org/team_u/t is context type org, attribute team, and _u for an undirected graph.
 - The suffix is _u, _f or _b, set by the traversal mode in the directive.
