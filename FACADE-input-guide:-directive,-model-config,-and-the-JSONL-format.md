@@ -295,6 +295,22 @@ token_embedding_name_to_config: [
 | action `type: "app"` | `action_sources { type: "app" }` | `app/prin/t`, `app/prin/w` | `action_name_to_architecture { key: "app" }` |
 | context `type: "org"` + peer attribute `name: "team"` | `context_sources { type: "org" peer_feature_configs { name: "team" } }` with `TM_UNDIRECTED` | `org/team_u/t`, `org/team_u/w` | `context_architecture … token_feature_name: "org/team_u/t"` |
 
+The name has three parts: 
+```
+app      /  prin   /  t
+action      feature   token list
+type        name      (w = weights)
+```
+
+- app: the type of the action. It comes from action_sources { type: "app" } in the directive and from "type": "app" in your action JSONL.
+- prin: the name of the one feature the history featurizer builds for each action. It is hardcoded as K_PRINCIPAL_FEATURE = "prin" in pipelines/history_featurizer/pipeline.py. You cannot rename it through config.
+- t and w: t is the list of tokens and w is the list of weights. Both are hardcoded in tf_example.py.
+
+Context features follow the same pattern: <context type>/<attribute name><suffix>/t.
+
+- org/team_u/t is context type org, attribute team, and _u for an undirected graph.
+- The suffix is _u, _f or _b, set by the traversal mode in the directive.
+
 ## Core idea: what FACADE learns
 
 FACADE never learns which resources a user is allowed to use. It learns whether the people around this user match the people who recently used this resource.
