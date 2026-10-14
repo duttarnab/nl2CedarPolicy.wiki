@@ -5,7 +5,7 @@ This guide explains `directive.textproto` and `config.textproto`, and shows how 
 - **directive.textproto** is the data contract. It lists the action types and context types FACADE reads, and how each one is turned into features. Every `type` in your JSONL must appear here, or FACADE ignores the record.
 - **config.textproto** is the model definition. It names the features (produced by the directive) that feed each tower of the neural network, and sets the training hyperparameters.
 
-## 2. The synthetic world
+## The synthetic world
  
 The world is a 200-person company (plus 3 new hires) across 11 departments and
 30 teams, with 12 cross-team projects. The default window is 2025-01-01 to
