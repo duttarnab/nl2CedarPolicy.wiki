@@ -316,12 +316,12 @@ Context features follow the same pattern: `<context type>/<attribute name><suffi
 
 To check the allowed format of action.jsonl please check  https://github.com/google/facade/blob/main/protos/action.proto and https://github.com/google/facade/blob/main/protos/context.proto.
 
-- type: the kind of action. It must match action_sources { type: ... } in the directive. You choose the name, using letters, digits, - or _. Here app means an SSO app login.
-- id: a unique ID for this event across all time. FACADE uses it to join scores back to events. Duplicates cause wrong joins.
-- resource_id: what was accessed. Free text. FACADE copies it onto the score but does not use it as a feature.
-- principal: who did it. Use the same ID format in the context file. If this principal has no context records, the action is dropped.
-- occurred_at: event time in UTC, as epoch seconds. The converter also accepts ISO-8601. This example is 2025-01-01 06:00:08 UTC.
-- history_key: which events count as “the same resource” when building history. FACADE looks up who touched this key in the last 14 days. It is usually equal to resource_id, but you can make it coarser, for example one key per app instead of per URL. The converter fills in resource_id if you omit it. In FACADE itself, an empty key would put every action under one key.
+- **type**: the kind of action. It must match action_sources { type: ... } in the directive. You choose the name, using letters, digits, - or _. Here app means an SSO app login.
+- **id**: a unique ID for this event across all time. FACADE uses it to join scores back to events. Duplicates cause wrong joins.
+- **resource_id**: what was accessed. Free text. FACADE copies it onto the score but does not use it as a feature.
+- **principal**: who did it. Use the same ID format in the context file. If this principal has no context records, the action is dropped.
+- **occurred_at**: event time in UTC, as epoch seconds. The converter also accepts ISO-8601. This example is 2025-01-01 06:00:08 UTC.
+- **history_key**: which events count as “the same resource” when building history. FACADE looks up who touched this key in the last 14 days. It is usually equal to resource_id, but you can make it coarser, for example one key per app instead of per URL. The converter fills in resource_id if you omit it. In FACADE itself, an empty key would put every action under one key.
 
 ```
 {
@@ -357,15 +357,15 @@ To check the allowed format of action.jsonl please check  https://github.com/goo
 
 To check the allowed format of action.jsonl please check https://github.com/google/facade/blob/main/protos/context.proto 
 
-- type: the context source. It must match context_sources { type: ... } in the directive. Here org means a daily directory snapshot.
-- principal: who this describes. It must match the action file’s principal.
-- valid_from: when these facts became true, in UTC epoch seconds. Here that is 2025-01-01 00:00. FACADE uses a fact only after this time. A snapshot at time T uses records from the lookback window before T.
-- peer_attributes: a list of shared attributes. Two principals are peers when they share the same name and value.
- - name: the kind of link. It must match a peer_feature_configs { name: ... } entry in the directive, otherwise it is ignored.
- - value: the thing shared. Here that is a team name, a department, or a manager ID.
- - direction: used only for directed links, where 1 is forward and 2 is backward. Leave it out for undirected ones like team.
- - weight (not in this example): link strength, default 1.0, must not be negative.
- - time (not in this example): when this attribute happened, for example a meeting end. It defaults to valid_from.
+- **type**: the context source. It must match context_sources { type: ... } in the directive. Here org means a daily directory snapshot.
+- **principal**: who this describes. It must match the action file’s principal.
+- **valid_from**: when these facts became true, in UTC epoch seconds. Here that is 2025-01-01 00:00. FACADE uses a fact only after this time. A snapshot at time T uses records from the lookback window before T.
+- **peer_attributes**: a list of shared attributes. Two principals are peers when they share the same name and value.
+ - **name**: the kind of link. It must match a peer_feature_configs { name: ... } entry in the directive, otherwise it is ignored.
+ - **value**: the thing shared. Here that is a team name, a department, or a manager ID.
+ - **direction**: used only for directed links, where 1 is forward and 2 is backward. Leave it out for undirected ones like team.
+ - **weight (not in this example)**: link strength, default 1.0, must not be negative.
+ - **time** (not in this example): when this attribute happened, for example a meeting end. It defaults to valid_from.
 
 ```
 {
