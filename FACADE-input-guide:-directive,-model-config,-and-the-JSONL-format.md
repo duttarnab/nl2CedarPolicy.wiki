@@ -361,11 +361,11 @@ To check the allowed format of action.jsonl please check https://github.com/goog
 - **principal**: who this describes. It must match the action file’s principal.
 - **valid_from**: when these facts became true, in UTC epoch seconds. Here that is 2025-01-01 00:00. FACADE uses a fact only after this time. A snapshot at time T uses records from the lookback window before T.
 - **peer_attributes**: a list of shared attributes. Two principals are peers when they share the same name and value.
- - **name**: the kind of link. It must match a peer_feature_configs { name: ... } entry in the directive, otherwise it is ignored.
- - **value**: the thing shared. Here that is a team name, a department, or a manager ID.
- - **direction**: used only for directed links, where 1 is forward and 2 is backward. Leave it out for undirected ones like team.
- - **weight (not in this example)**: link strength, default 1.0, must not be negative.
- - **time** (not in this example): when this attribute happened, for example a meeting end. It defaults to valid_from.
+  - - **name**: the kind of link. It must match a peer_feature_configs { name: ... } entry in the directive, otherwise it is ignored.
+  - - **value**: the thing shared. Here that is a team name, a department, or a manager ID.
+  - - **direction**: used only for directed links, where 1 is forward and 2 is backward. Leave it out for undirected ones like team.
+  - - **weight (not in this example)**: link strength, default 1.0, must not be negative.
+  - - **time** (not in this example): when this attribute happened, for example a meeting end. It defaults to valid_from.
 
 ```
 {
