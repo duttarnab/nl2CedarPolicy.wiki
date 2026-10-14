@@ -311,6 +311,46 @@ Context features follow the same pattern: `<context type>/<attribute name><suffi
 - org/team_u/t is context type org, attribute team, and _u for an undirected graph.
 - The suffix is _u, _f or _b, set by the traversal mode in the directive.
 
+## action.jsonl
+
+```
+{"type": "app", "id": "app-00001006", "resource_id": "app:calendar", "principal": "u0156", "occurred_at": 1735711208, "history_key": "app:calendar"}
+{"type": "resource", "id": "resource-00000740", "resource_id": "res:sales-emea:dashboard", "principal": "u0155", "occurred_at": 1735714011, "history_key": "res:sales-emea:dashboard"}
+{"type": "app", "id": "app-00000958", "resource_id": "app:call-recorder", "principal": "u0149", "occurred_at": 1735715154, "history_key": "app:call-recorder"}
+{"type": "resource", "id": "resource-00000730", "resource_id": "res:sales-emea:drive", "principal": "u0154", "occurred_at": 1735715607, "history_key": "res:sales-emea:drive"}
+{"type": "app", "id": "app-00000970", "resource_id": "app:cms-admin", "principal": "u0151", "occurred_at": 1735716826, "history_key": "app:cms-admin"}
+{"type": "app", "id": "app-00000962", "resource_id": "app:sales-engagement", "principal": "u0149", "occurred_at": 1735718501, "history_key": "app:sales-engagement"}
+{"type": "resource", "id": "resource-00000723", "resource_id": "res:sales-emea:bucket", "principal": "u0153", "occurred_at": 1735718667, "history_key": "res:sales-emea:bucket"}
+{"type": "app", "id": "app-00000998", "resource_id": "app:call-recorder", "principal": "u0154", "occurred_at": 1735719455, "history_key": "app:call-recorder"}
+{"type": "resource", "id": "resource-00000718", "resource_id": "res:sales-emea:db", "principal": "u0150", "occurred_at": 1735719561, "history_key": "res:sales-emea:db"}
+{"type": "app", "id": "app-00000975", "resource_id": "app:wiki", "principal": "u0151", "occurred_at": 1735720871, "history_key": "app:wiki"}
+{"type": "app", "id": "app-00000986", "resource_id": "app:call-recorder", "principal": "u0153", "occurred_at": 1735721774, "history_key": "app:call-recorder"}
+{"type": "app", "id": "app-00001008", "resource_id": "app:calendar", "principal": "u0156", "occurred_at": 1735721813, "history_key": "app:calendar"}
+{"type": "resource", "id": "resource-00000748", "resource_id": "res:sales-emea:secrets", "principal": "u0156", "occurred_at": 1735722390, "history_key": "res:sales-emea:secrets"}
+{"type": "resource", "id": "resource-00000739", "resource_id": "res:sales-emea:db", "principal": "u0155", "occurred_at": 1735722966, "history_key": "res:sales-emea:db"}
+{"type": "resource", "id": "resource-00000727", "resource_id": "res:sales-emea:bucket", "principal": "u0154", "occurred_at": 1735723445, "history_key": "res:sales-emea:bucket"}
+{"type": "resource", "id": "resource-00000734", "resource_id": "res:sales-emea:dashboard", "principal": "u0154", "occurred_at": 1735723974, "history_key": "res:sales-emea:dashboard"}
+{"type": "resource", "id": "resource-00000733", "resource_id": "res:sales-emea:bucket", "principal": "u0154", "occurred_at": 1735724797, "history_key": "res:sales-emea:bucket"}
+{"type": "resource", "id": "resource-00000728", "resource_id": "res:sales-emea:repo", "principal": "u0154", "occurred_at": 1735724914, "history_key": "res:sales-emea:repo"}
+{"type": "app", "id": "app-00000979", "resource_id": "app:chat", "principal": "u0151", "occurred_at": 1735725656, "history_key": "app:chat"}
+{"type": "resource", "id": "resource-00000724", "resource_id": "res:sales-emea:secrets", "principal": "u0153", "occurred_at": 1735725890, "history_key": "res:sales-emea:secrets"}
+```
+
+## context.jsonl
+
+```
+{"type": "org", "principal": "u0001", "valid_from": 1735689600, "peer_attributes": [{"name": "team", "value": "accounting"}, {"name": "dept", "value": "finance"}, {"name": "reports_to", "value": "u0056", "direction": 1}, {"name": "reports_to", "value": "u0001", "direction": 2}]}
+{"type": "groups", "principal": "u0001", "valid_from": 1735689600, "peer_attributes": [{"name": "group", "value": "team-accounting"}, {"name": "group", "value": "dept-finance"}, {"name": "group", "value": "finance-approvers"}, {"name": "group", "value": "people-managers"}]}
+{"type": "org", "principal": "u0002", "valid_from": 1735689600, "peer_attributes": [{"name": "team", "value": "accounting"}, {"name": "dept", "value": "finance"}, {"name": "reports_to", "value": "u0001", "direction": 1}]}
+{"type": "groups", "principal": "u0002", "valid_from": 1735689600, "peer_attributes": [{"name": "group", "value": "team-accounting"}, {"name": "group", "value": "dept-finance"}, {"name": "group", "value": "finance-approvers"}]}
+{"type": "org", "principal": "u0003", "valid_from": 1735689600, "peer_attributes": [{"name": "team", "value": "accounting"}, {"name": "dept", "value": "finance"}, {"name": "reports_to", "value": "u0001", "direction": 1}]}
+{"type": "groups", "principal": "u0003", "valid_from": 1735689600, "peer_attributes": [{"name": "group", "value": "team-accounting"}, {"name": "group", "value": "dept-finance"}, {"name": "group", "value": "finance-approvers"}]}
+{"type": "org", "principal": "u0004", "valid_from": 1735689600, "peer_attributes": [{"name": "team", "value": "accounting"}, {"name": "dept", "value": "finance"}, {"name": "reports_to", "value": "u0001", "direction": 1}]}
+{"type": "groups", "principal": "u0004", "valid_from": 1735689600, "peer_attributes": [{"name": "group", "value": "team-accounting"}, {"name": "group", "value": "dept-finance"}, {"name": "group", "value": "finance-approvers"}]}
+{"type": "org", "principal": "u0005", "valid_from": 1735689600, "peer_attributes": [{"name": "team", "value": "accounting"}, {"name": "dept", "value": "finance"}, {"name": "reports_to", "value": "u0001", "direction": 1}]}
+{"type": "groups", "principal": "u0005", "valid_from": 1735689600, "peer_attributes": [{"name": "group", "value": "team-accounting"}, {"name": "group", "value": "dept-finance"}, {"name": "group", "value": "finance-approvers"}]}
+```
+
 ## Core idea: what FACADE learns
 
 FACADE never learns which resources a user is allowed to use. It learns whether the people around this user match the people who recently used this resource.
